@@ -98,25 +98,14 @@ Stoppen: `Ctrl+C` in de terminal.
 - Contactformulier loopt via Netlify Forms. Mailmelding instellen:
   Netlify → **Forms** → **Form notifications** → mail naar karin@karinravelli.nl
 
-### Domein karin-ravelli.nl koppelen
+### Domein karin-ravelli.nl
 
-`karin-ravelli.nl` was op 13-12-2026 nog **niet geregistreerd**. Twee routes:
-
-**A — Kopen via Netlify (makkelijkst)**
-1. Netlify → het project → **Domain management** → **Add a domain** → `karin-ravelli.nl` → kopen
-2. Netlify regelt DNS en HTTPS zelf. Klaar.
-
-**B — Kopen bij een andere registrar (bijv. Hostnet)**
-1. Netlify → **Domain management** → **Add a domain** → `karin-ravelli.nl`
-2. Zet bij de registrar de DNS-records die Netlify toont, meestal:
-
-   | Type  | Naam             | Waarde                              |
-   |-------|------------------|-------------------------------------|
-   | A     | `@` (rootdomein) | `75.2.60.5` (Netlify load balancer) |
-   | CNAME | `www`            | `karinravelli.netlify.app`          |
-
-3. Netlify regelt HTTPS (Let's Encrypt) automatisch. Na maximaal 24 uur is
-   `https://karin-ravelli.nl` live.
+- Geregistreerd bij **Hostinger**, op naam van Jan-Julius Cammeraat.
+- De nameservers staan bij Hostinger op **Netlify DNS**:
+  `dns1.p06.nsone.net`, `dns2.p06.nsone.net`, `dns3.p06.nsone.net`, `dns4.p06.nsone.net`
+- Netlify beheert daardoor alle DNS-records en regelt HTTPS (Let's Encrypt) automatisch.
+  DNS-records wijzigen doe je dus in **Netlify → Domains**, niet bij Hostinger.
+- Bij Hostinger alleen de registratie zelf beheren (verlengen, eigenaargegevens).
 
 > **Niet aankomen:** `karinravelli.nl` (zonder streepje) bij Hostnet — daar draait
 > Karins mailbox. Die DNS blijft zoals hij is.
