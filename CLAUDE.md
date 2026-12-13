@@ -15,7 +15,9 @@ De site is **LIVE op Netlify**: https://karinravelli.netlify.app
 - GitHub: github.com/janjuliusCammeraat/Karin-ravelli (branch `main`)
 - Elke `git push` bouwt automatisch via `netlify.toml` (command `node build.js`, publish `.`)
 - Netlify "Pretty URLs" staat aan → pagina's zonder `.html` (bijv. `/savr`, `/kettingen`)
-- **Nog geen eigen domein** — plan: er een kopen via Netlify (overweeg `karinravelli.nl`, matcht het e-mailadres). Bij aankoop: canonical/OG/JSON-LD/sitemap-URL's aanpassen (staan nu op karinravelli.netlify.app) + DNS.
+- **Definitief domein: `https://karinravelli.online`** (besluit 2026-12-13). Canonical/OG/JSON-LD/sitemap/robots staan
+  hier al op, met nette URL's zonder `.html` (`/kettingen`, `/savr`). Het domein moet nog aan Netlify gekoppeld
+  worden (en weg van WordPress.com). E-mail blijft `karin@karinravelli.nl` — `karinravelli.nl` (Hostnet) niet aanraken.
 
 > Let op: eerder was het plan Cloudflare Pages + karin-ravelli.nl; dat is verlaten. Nu Netlify, domein zonder streepje.
 
@@ -193,9 +195,9 @@ Karin hoeft Node.js NIET lokaal te installeren.
 
 ## Openstaande punten / te doen
 
-- [ ] **Domein omzetten** — niet kopen, Karin heeft `karinravelli.nl` al bij Hostnet.
-      Wacht op haar antwoord over de Mijnwebwinkel-shop. Daarna: A-record + `www` naar Netlify
-      (NS bij Hostnet laten i.v.m. mail!) en canonical/OG/JSON-LD/sitemap-URL's omzetten
+- [ ] **`karinravelli.online` koppelen aan Netlify** (Domain management → add domain) en DNS van WordPress.com
+      naar Netlify zetten. URL's in de HTML staan al goed (sessie 2026-12-13). `karinravelli.nl` (mail + shop bij
+      Hostnet) blijft ongemoeid
 - [ ] **Google Bedrijfsprofiel** aanmaken (business.google.com) → Ravelli op Google Maps. Daarna sitemap indienen in Google Search Console
 - [ ] Betere foto's plaatsen als Karin die aanlevert (merken/galerij zijn nu WhatsApp-kwaliteit)
 - [ ] Eigen SAVR-foto's als Karin die heeft (nu officiële mysavr.nl-beelden)
