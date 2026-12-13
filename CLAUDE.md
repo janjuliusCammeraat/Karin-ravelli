@@ -5,7 +5,7 @@
 Statische one-page boutique-site voor **Ravelli**, Langstraat 50, 2242 KN Wassenaar.
 Eigenaar: Karin Ravelli (niet technisch). Beheerder: Jan Julius Cammeraat.
 Vervangt een betaalde WordPress.com-site (karinravelli.online).
-Hosting: **Netlify** (gratis). Domein: **nog te kopen** (via Netlify).
+Hosting: **Netlify** (gratis). Domein: **`karin-ravelli.nl`** (met streepje) — op 2026-12-13 nog niet geregistreerd, moet nog gekocht worden.
 
 ---
 
@@ -15,11 +15,13 @@ De site is **LIVE op Netlify**: https://karinravelli.netlify.app
 - GitHub: github.com/janjuliusCammeraat/Karin-ravelli (branch `main`)
 - Elke `git push` bouwt automatisch via `netlify.toml` (command `node build.js`, publish `.`)
 - Netlify "Pretty URLs" staat aan → pagina's zonder `.html` (bijv. `/savr`, `/kettingen`)
-- **Definitief domein: `https://karinravelli.online`** (besluit 2026-12-13). Canonical/OG/JSON-LD/sitemap/robots staan
-  hier al op, met nette URL's zonder `.html` (`/kettingen`, `/savr`). Het domein moet nog aan Netlify gekoppeld
-  worden (en weg van WordPress.com). E-mail blijft `karin@karinravelli.nl` — `karinravelli.nl` (Hostnet) niet aanraken.
+- **Definitief domein: `https://karin-ravelli.nl`** (met streepje; besluit 2026-12-13). Canonical/OG/JSON-LD/sitemap/robots
+  staan hier al op, met nette URL's zonder `.html` (`/kettingen`, `/savr`). Het domein bestond op 2026-12-13 nog niet
+  (NXDOMAIN): kopen (bij voorkeur via Netlify) en koppelen. Stappen staan in README.md.
+- E-mail blijft `karin@karinravelli.nl` (**zonder** streepje) — `karinravelli.nl` bij Hostnet (mail + shop) niet aanraken.
 
-> Let op: eerder was het plan Cloudflare Pages + karin-ravelli.nl; dat is verlaten. Nu Netlify, domein zonder streepje.
+> Geschiedenis domeinplan: karin-ravelli.nl (Cloudflare) → karinravelli.nl → karinravelli.online → **karin-ravelli.nl op Netlify** (definitief).
+> Hosting is Netlify; Cloudflare Pages is niet meer aan de orde.
 
 ---
 
@@ -193,11 +195,18 @@ Karin hoeft Node.js NIET lokaal te installeren.
   en een `prefers-reduced-motion`-blok.
 - UTF-8 BOM uit de HTML-bestanden verdwenen (bijeffect, onschadelijk)
 
+## Wat gedaan in sessie 2026-12-13
+
+- Definitief domein vastgesteld: **`karin-ravelli.nl`**. Canonical, og:url, og:image, JSON-LD, `sitemap.xml`
+  en `robots.txt` daarop gezet, met URL's zonder `.html` (Pretty URLs). Oude `*.netlify.app`-adressen weg.
+- Gecontroleerd: merkenwand en galerijen staan als statische `<img>`-tags in de HTML (build.js), niet via JS.
+- README.md herschreven voor Netlify + karin-ravelli.nl (was nog Cloudflare Pages + oude data.js-structuur).
+
 ## Openstaande punten / te doen
 
-- [ ] **`karinravelli.online` koppelen aan Netlify** (Domain management → add domain) en DNS van WordPress.com
-      naar Netlify zetten. URL's in de HTML staan al goed (sessie 2026-12-13). `karinravelli.nl` (mail + shop bij
-      Hostnet) blijft ongemoeid
+- [ ] **`karin-ravelli.nl` kopen en koppelen aan Netlify** (Domain management → add domain; zie README.md).
+      URL's in de HTML staan al goed (sessie 2026-12-13). `karinravelli.nl` (mail + shop bij Hostnet) blijft ongemoeid.
+      Daarna: `karinravelli.online` (WordPress.com) opzeggen of laten doorsturen naar karin-ravelli.nl
 - [ ] **Google Bedrijfsprofiel** aanmaken (business.google.com) → Ravelli op Google Maps. Daarna sitemap indienen in Google Search Console
 - [ ] Betere foto's plaatsen als Karin die aanlevert (merken/galerij zijn nu WhatsApp-kwaliteit)
 - [ ] Eigen SAVR-foto's als Karin die heeft (nu officiële mysavr.nl-beelden)
