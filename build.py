@@ -44,8 +44,15 @@ def get_images(folder):
 
 
 def to_label(stem):
-    """barong-barong -> Barong Barong, BACS -> BACS (zelfde als toLabel in build.js)."""
-    return re.sub(r'\b\w', lambda m: m.group().upper(), re.sub(r'[-_]+', ' ', stem))
+    """barong-barong -> Barong Barong, rose--camellia -> Rose & Camellia (zelfde als toLabel in build.js)."""
+    return ' & '.join(re.sub(r'\b\w', lambda m: m.group().upper(), re.sub(r'[-_]+', ' ', part).strip())
+                      for part in stem.split('--'))
+
+
+def gallery_alt(f, i, label, brand_label):
+    """merk-NN-Merknaam.jpg -> 'Ketting van Merknaam'; Karins eigen foto's (01.jpg) -> 'Ketting 1'."""
+    m = re.match(r'^merk-\d+-(.+)$', os.path.splitext(f)[0])
+    return '%s van %s' % (brand_label, to_label(m.group(1))) if m else '%s %d' % (label, i)
 
 
 def inject(html, marker, content):
@@ -75,14 +82,14 @@ write_file('index.html', html, eol)
 print('index.html  -- %d merken' % len(merken))
 
 # 2. Galerijen
-for folder, page, label in (('kettingen', 'kettingen.html', 'Ketting'),
-                            ('oorbellen', 'oorbellen.html', 'Oorbel'),
-                            ('tassen',    'tassen.html',    'Tas')):
+for folder, page, label, brand_label in (('kettingen', 'kettingen.html', 'Ketting', 'Ketting'),
+                                         ('oorbellen', 'oorbellen.html', 'Oorbel',  'Oorbellen'),
+                                         ('tassen',    'tassen.html',    'Tas',     'Tas')):
     fotos = get_images(folder)
     tiles = '\n'.join(
         '  <div class="foto-tile" tabindex="0" role="button" aria-label="Open foto %d">\n'
-        '    <img src="%s/%s" alt="%s %d" loading="lazy">\n'
-        '  </div>' % (i, folder, f, label, i)
+        '    <img src="%s/%s" alt="%s" loading="lazy">\n'
+        '  </div>' % (i, folder, f, gallery_alt(f, i, label, brand_label))
         for i, f in enumerate(fotos, 1))
 
     html, eol = read_file(page)

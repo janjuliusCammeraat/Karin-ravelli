@@ -44,8 +44,17 @@ function setYear(html) {
   return html.replace(/(<span class="build-year">)\d*(<\/span>)/g, '$1' + YEAR + '$2');
 }
 
+// rose--camellia -> Rose & Camellia ('--' wordt ' & '), barong-barong -> Barong Barong
 function toLabel(stem) {
-  return stem.replace(/[-_]+/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); });
+  return stem.split('--').map(function(part) {
+    return part.replace(/[-_]+/g, ' ').trim().replace(/\b\w/g, function(c) { return c.toUpperCase(); });
+  }).join(' & ');
+}
+
+// Merkfoto's heten merk-NN-Merknaam.jpg -> alt "Ketting van Merknaam"; Karins eigen foto's (01.jpg) -> "Ketting 1"
+function galleryAlt(file, i, g) {
+  const m = path.basename(file, path.extname(file)).match(/^merk-\d+-(.+)$/);
+  return m ? g.brandLabel + ' van ' + toLabel(m[1]) : g.label + ' ' + (i + 1);
 }
 
 // 1. Merkenmuur
@@ -63,9 +72,9 @@ console.log('index.html  -- ' + merken.length + ' merken');
 
 // 2. Galerijen
 const galleries = [
-  { folder: 'kettingen', file: 'kettingen.html', label: 'Ketting' },
-  { folder: 'oorbellen', file: 'oorbellen.html', label: 'Oorbel'  },
-  { folder: 'tassen',    file: 'tassen.html',    label: 'Tas'     },
+  { folder: 'kettingen', file: 'kettingen.html', label: 'Ketting', brandLabel: 'Ketting'   },
+  { folder: 'oorbellen', file: 'oorbellen.html', label: 'Oorbel',  brandLabel: 'Oorbellen' },
+  { folder: 'tassen',    file: 'tassen.html',    label: 'Tas',     brandLabel: 'Tas'       },
 ];
 
 galleries.forEach(function(g) {
@@ -73,7 +82,7 @@ galleries.forEach(function(g) {
   const tilesHtml = photos.map(function(f, i) {
     return (
       '  <div class="foto-tile" tabindex="0" role="button" aria-label="Open foto ' + (i + 1) + '">\n' +
-      '    <img src="' + g.folder + '/' + f + '" alt="' + g.label + ' ' + (i + 1) + '" loading="lazy">\n' +
+      '    <img src="' + g.folder + '/' + f + '" alt="' + galleryAlt(f, i, g) + '" loading="lazy">\n' +
       '  </div>'
     );
   }).join('\n');

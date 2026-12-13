@@ -41,6 +41,7 @@ De site is **LIVE op Netlify**: https://karinravelli.netlify.app
 ├── build.py              ← identieke Python-port, voor lokaal bouwen (Node ontbreekt hier)
 ├── CLAUDE.md             ← dit bestand
 ├── README.md             ← Nederlandstalige handleiding voor Karin/beheerder
+├── fotos-bronnen.md      ← herkomst van elke merkfoto (merk-NN-*.jpg) in de galerijen
 ├── CLAUDE-CODE-PROMPT.md ← de oorspronkelijke opdrachtprompt (bewaar dit)
 │
 ├── assets/img/           ← vaste foto's (nooit automatisch overschreven)
@@ -77,6 +78,12 @@ De site is **LIVE op Netlify**: https://karinravelli.netlify.app
 4. Vervangt `<span class="build-year">XXXX</span>` met het huidige jaar in alle bestanden.
 
 **Galerijen: `object-fit: cover`** (bijgesneden, gelijke verhouding 4:3)
+
+**Bestandsnamen → alt-tekst:**
+- Karins eigen foto's `01.jpg`, `02.jpg` … → alt "Ketting 1" (op volgorde)
+- Merkfoto's `merk-NN-Merknaam.jpg` → alt "Ketting van Merknaam" / "Oorbellen van …" / "Tas van …".
+  Ze sorteren ná Karins foto's (letters na cijfers). Herkomst staat in `fotos-bronnen.md`.
+- Dubbel streepje wordt `&`: `camps--camps.png` → "Camps & Camps" (ook op de merkenwand)
 **Merkenmuur: `object-fit: contain` op witte tegel** (logo nooit bijsnijden!)
 
 Op Netlify draait `node build.js` automatisch als build-command.
@@ -201,6 +208,11 @@ Karin hoeft Node.js NIET lokaal te installeren.
   en `robots.txt` daarop gezet, met URL's zonder `.html` (Pretty URLs). Oude `*.netlify.app`-adressen weg.
 - Gecontroleerd: merkenwand en galerijen staan als statische `<img>`-tags in de HTML (build.js), niet via JS.
 - README.md herschreven voor Netlify + karin-ravelli.nl (was nog Cloudflare Pages + oude data.js-structuur).
+
+- **Merkfoto's in de galerijen** (toestemming van de merken): 20 kettingen, 20 oorbellen, 8 tassen
+  van de officiële merksites, 1200×900, < 200 KB, op 4:3 gezet met de eigen achtergrondkleur.
+  Bron per foto in `fotos-bronnen.md`. Logo's hernoemd: `camps--camps.png`, `cara-carmen.jpg`.
+  Niet hernoemd (logo op merksite wijkt af): `coco.jpeg` (Meet Coco), `franck.png` (Franck Herval).
 
 ## Openstaande punten / te doen
 

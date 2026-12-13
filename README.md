@@ -50,6 +50,12 @@ De site draait gratis op **Netlify** en komt op **https://karin-ravelli.nl**.
    - Foto's worden op alfabetische volgorde getoond (`01.jpg`, `02.jpg`, …).
 2. Ga naar **Publiceren** hieronder.
 
+### Merkfoto's (van de websites van de merken)
+Naast Karins eigen foto's staan er productfoto's van merken in de galerijen, met namen als
+`merk-07-GAS-Bijoux.jpg`. Het merk in de bestandsnaam wordt de (onzichtbare) alt-tekst
+"Ketting van GAS Bijoux"; een dubbel streepje wordt `&` (`Camps--Camps` → "Camps & Camps").
+Van welke site elke foto komt staat in `fotos-bronnen.md` — werk dat bij als je er een toevoegt of weghaalt.
+
 ### Galerijfoto weghalen
 1. Verwijder het bestand uit de juiste map.
 2. Ga naar **Publiceren** hieronder.
