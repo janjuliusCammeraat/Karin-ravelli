@@ -131,6 +131,7 @@ Lightbox: vanilla JS, progressive enhancement (werkt ook zonder JS: foto's zijn 
 - Mobiel:     +31 (0)6 15 21 15 05
 - WhatsApp:   https://wa.me/31615211505
 - Instagram:  https://www.instagram.com/karinravelli/
+- Facebook:   https://www.facebook.com/p/Ravelli-Wassenaar-100063781293533/
 - Adres:      Langstraat 50, 2242 KN Wassenaar
 - Openingstijden: ma 13:00–17:30 · di–vr 10:00–17:30 · za 10:00–17:00 · zo gesloten
 
@@ -235,14 +236,14 @@ Karin hoeft Node.js NIET lokaal te installeren.
   wordt pas door JS ingevoegd na de klik (zonder JS blijft alleen de link over). Geen Google-cookies vooraf.
 - **Merkenwand**: merknaam klein onder elk logo (Jost 300, ivoor op 60%). Getest: alle 25 namen passen
   op één regel, ook op 320 px breed.
-- **Facebook**: pagina "Ravelli Wassenaar" niet gevonden/niet te verifiëren → niet toegevoegd.
+- **Facebook** "Ravelli Wassenaar" (bevestigd door Jan-Julius) toegevoegd aan `sameAs` in de JSON-LD en
+  in de footer van alle pagina's: Instagram · Facebook · Privacyverklaring.
 
 ## Openstaande punten / te doen
 
 - [ ] **privacy.html nakijken**: bedrijfsnaam staat als `[Karin Ravelli Fashion Accessories BV — CHECK]`;
       bewaartermijn is gezet op 12 maanden → afstemmen met Karin, en dan ook echt oude
       inzendingen in Netlify (Forms) verwijderen.
-- [ ] **Facebook-URL** van Ravelli opvragen bij Karin → toevoegen aan `sameAs` (JSON-LD) en footer
 - [ ] Merknamen checken met Karin: "Coco" (Meet Coco), "Franck" (Franck Herval), en ook
       "Rose Camellia" (logo zegt Rose & Camellia → `rose--camellia.png`), "Mele Beach" (melé beach), "Gas"
 
