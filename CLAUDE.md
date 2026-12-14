@@ -238,6 +238,9 @@ Karin hoeft Node.js NIET lokaal te installeren.
   op één regel, ook op 320 px breed.
 - **Facebook** "Ravelli Wassenaar" (bevestigd door Jan-Julius) toegevoegd aan `sameAs` in de JSON-LD en
   in de footer van alle pagina's: Instagram · Facebook · Privacyverklaring.
+- **Contactsectie homepage**: tekstlink "Instagram →" vervangen door een knop `.btn-ig` (zelfde vorm als
+  `.btn-wa`, Instagram-kleurverloop). Beide knoppen in `.social-btns` (flex-wrap: naast elkaar, op smal
+  scherm onder elkaar). Hover-kleur via `.contact .btn-…:hover`, anders wint `.contact a:hover`.
 
 ## Openstaande punten / te doen
 
