@@ -11,3 +11,6 @@ Thumbs.db
 # Editor
 .vscode/
 *.swp
+
+# Losse downloads (favicon-zip e.d.)
+*.zip

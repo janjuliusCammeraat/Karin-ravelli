@@ -9,7 +9,7 @@
  * Foto/logo weghalen:   bestand uit de map verwijderen  > node build.js > deployen
  *
  * Mappen -> HTML-bestanden:
- *   /merken/     -> index.html      (#merken, object-fit:contain op witte tegel)
+ *   /merken/     -> index.html      (#merken: logo op witte tegel, merknaam eronder)
  *   /kettingen/  -> kettingen.html  (galerij met lightbox)
  *   /oorbellen/  -> oorbellen.html  (galerij met lightbox)
  *   /tassen/     -> tassen.html     (galerij met lightbox)
@@ -44,6 +44,11 @@ function setYear(html) {
   return html.replace(/(<span class="build-year">)\d*(<\/span>)/g, '$1' + YEAR + '$2');
 }
 
+// & en aanhalingstekens veilig in HTML zetten
+function esc(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
 // rose--camellia -> Rose & Camellia ('--' wordt ' & '), barong-barong -> Barong Barong
 function toLabel(stem) {
   return stem.split('--').map(function(part) {
@@ -57,11 +62,16 @@ function galleryAlt(file, i, g) {
   return m ? g.brandLabel + ' van ' + toLabel(m[1]) : g.label + ' ' + (i + 1);
 }
 
-// 1. Merkenmuur
+// 1. Merkenmuur: logo op witte tegel + merknaam eronder (alt leeg: de naam staat al in de figcaption)
 const merken = getImages('merken');
 const merkenHtml = merken.map(function(f) {
-  const name = toLabel(path.basename(f, path.extname(f)));
-  return '  <div class="merk-tile">\n    <img src="merken/' + f + '" alt="' + name + '" loading="lazy">\n  </div>';
+  const name = esc(toLabel(path.basename(f, path.extname(f))));
+  return (
+    '  <figure class="merk">\n' +
+    '    <div class="merk-tile"><img src="merken/' + f + '" alt="" loading="lazy"></div>\n' +
+    '    <figcaption>' + name + '</figcaption>\n' +
+    '  </figure>'
+  );
 }).join('\n');
 
 let indexHtml = readFile('index.html');
@@ -82,7 +92,7 @@ galleries.forEach(function(g) {
   const tilesHtml = photos.map(function(f, i) {
     return (
       '  <div class="foto-tile" tabindex="0" role="button" aria-label="Open foto ' + (i + 1) + '">\n' +
-      '    <img src="' + g.folder + '/' + f + '" alt="' + galleryAlt(f, i, g) + '" loading="lazy">\n' +
+      '    <img src="' + g.folder + '/' + f + '" alt="' + esc(galleryAlt(f, i, g)) + '" loading="lazy">\n' +
       '  </div>'
     );
   }).join('\n');
@@ -92,6 +102,11 @@ galleries.forEach(function(g) {
   html = setYear(html);
   writeFile(g.file, html);
   console.log(g.file.padEnd(16) + ' -- ' + photos.length + " foto's");
+});
+
+// 3. Overige pagina's: alleen het jaartal in de footer
+['savr.html', 'bedankt.html', 'privacy.html', '404.html'].forEach(function(f) {
+  writeFile(f, setYear(readFile(f)));
 });
 
 console.log('\nBuild klaar. Bekijk lokaal via:  python -m http.server 8000');

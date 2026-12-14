@@ -35,6 +35,9 @@ De site is **LIVE op Netlify**: https://karinravelli.netlify.app
 ├── tassen.html           ← galerijpagina met lightbox (3 foto's)
 ├── savr.html             ← SAVR productpagina (GEEN build.js-galerij; vaste content)
 ├── bedankt.html          ← bevestigingspagina na verzenden contactformulier (noindex)
+├── privacy.html          ← privacyverklaring (contactformulier, Netlify, bewaartermijn)
+├── 404.html              ← 'pagina niet gevonden' (Netlify gebruikt hem vanzelf; ALLE links absoluut, /…)
+├── favicon.ico · favicon-48/96/192/512.png · apple-touch-icon.png ← favicons ([ravelli]-logo)
 ├── netlify.toml          ← Netlify build-config (command node build.js, publish .)
 ├── robots.txt · sitemap.xml ← lokale SEO
 ├── build.js              ← Node.js builder — schrijft <img>-tags in HTML (draait op Netlify)
@@ -49,8 +52,7 @@ De site is **LIVE op Netlify**: https://karinravelli.netlify.app
 │   ├── karin-portret.jpg ← Over Karin sectie, 900×850px (139 KB)
 │   ├── kettingen.jpg     ← teaser op homepage (79 KB)
 │   ├── oorbellen.jpg     ← teaser op homepage (126 KB)
-│   ├── tassen.jpg        ← teaser op homepage (122 KB)
-│   └── over-ons.jpg      ← oud (niet meer gebruikt, mag weg)
+│   └── tassen.jpg        ← teaser op homepage (122 KB)
 │
 ├── merken/               ← 25 merklogo's (PNG/JPG/WebP) — DOOR KARIN BEWERKT (web-veilige namen!)
 ├── savr/                 ← SAVR-beelden: logo + 5 kleuren (officiële mysavr.nl-foto's)
@@ -67,15 +69,19 @@ De site is **LIVE op Netlify**: https://karinravelli.netlify.app
 
 `node build.js` doet vier dingen:
 
-1. Scant `/merken/` → injecteert `<div class="merk-tile"><img ...></div>` in `index.html`
-   tussen `<!--BUILD:MERKEN-->` en `<!--/BUILD:MERKEN-->`
+1. Scant `/merken/` → injecteert per logo een
+   `<figure class="merk"><div class="merk-tile"><img alt=""></div><figcaption>Merknaam</figcaption></figure>`
+   in `index.html` tussen `<!--BUILD:MERKEN-->` en `<!--/BUILD:MERKEN-->`.
+   De merknaam (uit de bestandsnaam) staat klein en gedempt onder het logo; `alt` is leeg omdat
+   de figcaption de naam al geeft.
 
 2. Scant `/kettingen/` → injecteert `<div class="foto-tile"><img ...></div>` in `kettingen.html`
    tussen `<!--BUILD:GALERIJ-->` en `<!--/BUILD:GALERIJ-->`
 
 3. Idem voor `/oorbellen/` → `oorbellen.html` en `/tassen/` → `tassen.html`
 
-4. Vervangt `<span class="build-year">XXXX</span>` met het huidige jaar in alle bestanden.
+4. Vervangt `<span class="build-year">XXXX</span>` met het huidige jaar in alle pagina's
+   (ook savr, bedankt, privacy en 404). Namen met `&` worden als `&amp;` in de HTML gezet (`esc`).
 
 **Galerijen: `object-fit: cover`** (bijgesneden, gelijke verhouding 4:3)
 
@@ -214,7 +220,31 @@ Karin hoeft Node.js NIET lokaal te installeren.
   Bron per foto in `fotos-bronnen.md`. Logo's hernoemd: `camps--camps.png`, `cara-carmen.jpg`.
   Niet hernoemd (logo op merksite wijkt af): `coco.jpeg` (Meet Coco), `franck.png` (Franck Herval).
 
+## Wat gedaan in sessie 2026-12-14
+
+- **SEO "Karin Ravelli"**: titels (`Karin Ravelli — Sieraden, tassen & accessoires in Wassenaar`,
+  subpagina's `Kettingen — Karin Ravelli Wassenaar` enz.), meta descriptions, `og:site_name`
+  (+ `og:description` op de galerijpagina's), JSON-LD `name: "Karin Ravelli"`, `alternateName: "Ravelli"`.
+  Zichtbaar op de homepage: hero-tekst ("persoonlijk uitgekozen door Karin Ravelli") en footer
+  "© 2026 Karin Ravelli" op alle pagina's. Het logo in de header blijft "Ravelli".
+- **Favicons** uit `karin-ravelli-favicons.zip` in de root gezet; inline SVG-favicon overal vervangen
+  door `/favicon.ico` + PNG's + `apple-touch-icon`. De zip zelf staat niet in git (`*.zip` in .gitignore).
+- **404.html** en **privacy.html** gemaakt. Privacylink in de footer van alle pagina's en klein onder
+  het contactformulier. Privacy staat in de sitemap.
+- **Google Maps pas na klik**: placeholder met "Kaart tonen" + link "Open in Google Maps"; het iframe
+  wordt pas door JS ingevoegd na de klik (zonder JS blijft alleen de link over). Geen Google-cookies vooraf.
+- **Merkenwand**: merknaam klein onder elk logo (Jost 300, ivoor op 60%). Getest: alle 25 namen passen
+  op één regel, ook op 320 px breed.
+- **Facebook**: pagina "Ravelli Wassenaar" niet gevonden/niet te verifiëren → niet toegevoegd.
+
 ## Openstaande punten / te doen
+
+- [ ] **privacy.html nakijken**: bedrijfsnaam staat als `[Karin Ravelli Fashion Accessories BV — CHECK]`;
+      bewaartermijn is gezet op 12 maanden → afstemmen met Karin, en dan ook echt oude
+      inzendingen in Netlify (Forms) verwijderen.
+- [ ] **Facebook-URL** van Ravelli opvragen bij Karin → toevoegen aan `sameAs` (JSON-LD) en footer
+- [ ] Merknamen checken met Karin: "Coco" (Meet Coco), "Franck" (Franck Herval), en ook
+      "Rose Camellia" (logo zegt Rose & Camellia → `rose--camellia.png`), "Mele Beach" (melé beach), "Gas"
 
 - [ ] **`karin-ravelli.nl` controleren**: gekocht (Hostinger) en NS op Netlify DNS; nagaan of het domein resolvet en HTTPS actief is.
       URL's in de HTML staan al goed (sessie 2026-12-13). `karinravelli.nl` (mail + shop bij Hostnet) blijft ongemoeid.

@@ -10,7 +10,7 @@ zien wat er straks live komt te staan:
     python build.py
 
 Doet hetzelfde als build.js:
-  /merken/     -> index.html      (merkenmuur, object-fit:contain)
+  /merken/     -> index.html      (merkenmuur: logo + merknaam eronder)
   /kettingen/  -> kettingen.html  (galerij + lightbox)
   /oorbellen/  -> oorbellen.html
   /tassen/     -> tassen.html
@@ -43,6 +43,11 @@ def get_images(folder):
                   if os.path.splitext(f)[1].lower() in EXT)
 
 
+def esc(s):
+    """& en aanhalingstekens veilig in HTML (zelfde als esc in build.js)."""
+    return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+
+
 def to_label(stem):
     """barong-barong -> Barong Barong, rose--camellia -> Rose & Camellia (zelfde als toLabel in build.js)."""
     return ' & '.join(re.sub(r'\b\w', lambda m: m.group().upper(), re.sub(r'[-_]+', ' ', part).strip())
@@ -68,12 +73,13 @@ def set_year(html):
     return re.sub(r'(<span class="build-year">)\d*(</span>)', r'\g<1>' + YEAR + r'\2', html)
 
 
-# 1. Merkenmuur
+# 1. Merkenmuur: logo op witte tegel + merknaam eronder (alt leeg: de naam staat in de figcaption)
 merken = get_images('merken')
 merken_html = '\n'.join(
-    '  <div class="merk-tile">\n'
-    '    <img src="merken/%s" alt="%s" loading="lazy">\n'
-    '  </div>' % (f, to_label(os.path.splitext(f)[0]))
+    '  <figure class="merk">\n'
+    '    <div class="merk-tile"><img src="merken/%s" alt="" loading="lazy"></div>\n'
+    '    <figcaption>%s</figcaption>\n'
+    '  </figure>' % (f, esc(to_label(os.path.splitext(f)[0])))
     for f in merken)
 
 html, eol = read_file('index.html')
@@ -89,10 +95,15 @@ for folder, page, label, brand_label in (('kettingen', 'kettingen.html', 'Kettin
     tiles = '\n'.join(
         '  <div class="foto-tile" tabindex="0" role="button" aria-label="Open foto %d">\n'
         '    <img src="%s/%s" alt="%s" loading="lazy">\n'
-        '  </div>' % (i, folder, f, gallery_alt(f, i, label, brand_label))
+        '  </div>' % (i, folder, f, esc(gallery_alt(f, i, label, brand_label)))
         for i, f in enumerate(fotos, 1))
 
     html, eol = read_file(page)
     html = set_year(inject(html, 'GALERIJ', tiles))
     write_file(page, html, eol)
     print("%-14s -- %d foto's" % (page, len(fotos)))
+
+# 3. Overige pagina's: alleen het jaartal in de footer
+for page in ('savr.html', 'bedankt.html', 'privacy.html', '404.html'):
+    html, eol = read_file(page)
+    write_file(page, set_year(html), eol)

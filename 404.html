@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagina niet gevonden — Karin Ravelli</title>
+<meta name="description" content="Deze pagina bestaat niet (meer). Ga terug naar de website van Karin Ravelli in Wassenaar.">
+<meta name="robots" content="noindex, follow">
+
+<!-- Favicon -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- Netlify toont deze pagina bij elk onbekend adres, ook in submappen:
+     daarom staan alle links hier met een / ervoor (absoluut). -->
+<style>
+  :root{
+    --ivory:#FAF6EF; --sand:#F1E8D9; --espresso:#2A2420;
+    --muted:#6E645A; --brass:#A8854E; --brass-dark:#8A6C3B; --line:#DDD1BD;
+    --display:'Fraunces',Georgia,serif;
+    --body:'Jost',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--ivory);color:var(--espresso);
+    font-family:var(--body);font-weight:300;line-height:1.7;
+    display:flex;flex-direction:column;min-height:100vh;
+  }
+  a{color:var(--brass);text-decoration:none;transition:color .25s;}
+  a:hover{color:var(--brass-dark);}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;width:100%;}
+
+  header{background:var(--espresso);}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px;}
+  .brand{
+    font-family:var(--display);font-size:1.6rem;font-weight:300;
+    color:var(--ivory);letter-spacing:.04em;
+  }
+  .brand span{color:var(--brass);}
+  nav ul{list-style:none;display:flex;gap:26px;}
+  nav a{color:#C9BEAF;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;}
+  nav a:hover{color:var(--brass);}
+
+  main{flex:1;display:flex;align-items:center;padding:100px 0;}
+  .melding{max-width:620px;margin:0 auto;text-align:center;}
+  .eyebrow{
+    display:block;margin-bottom:18px;
+    font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);
+  }
+  .melding h1{
+    font-family:var(--display);font-weight:300;
+    font-size:clamp(2rem,4.5vw,3rem);line-height:1.15;margin-bottom:20px;
+  }
+  .melding h1 em{font-style:italic;color:var(--brass);}
+  .melding p{color:var(--muted);font-size:1.05rem;}
+  .terug{
+    display:inline-block;margin-top:34px;padding:13px 34px;border-radius:40px;
+    background:var(--espresso);color:var(--ivory);
+    font-size:.85rem;letter-spacing:.08em;
+    transition:background .25s,transform .2s;
+  }
+  .terug:hover{background:var(--brass);color:var(--ivory);transform:translateY(-2px);}
+
+  footer{
+    background:var(--espresso);color:#C9BEAF;
+    text-align:center;padding:40px 0;font-size:.82rem;letter-spacing:.04em;
+  }
+  footer .brand{font-size:1.4rem;display:inline-block;margin-bottom:8px;}
+  footer .footer-links{margin-top:6px;}
+  footer .footer-links a{color:#C9BEAF;border-bottom:1px solid rgba(201,190,175,.35);transition:color .25s,border-color .25s;}
+  footer .footer-links a:hover{color:var(--brass);border-color:var(--brass);}
+
+  @media(max-width:900px){
+    .wrap{padding:0 22px;}
+    .nav{height:auto;flex-direction:column;gap:12px;padding:16px 0;}
+    nav ul{justify-content:center;gap:16px;flex-wrap:wrap;}
+    main{padding:70px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="/" class="brand">Ravel<span>li</span></a>
+    <nav>
+      <ul>
+        <li><a href="/kettingen">Kettingen</a></li>
+        <li><a href="/oorbellen">Oorbellen</a></li>
+        <li><a href="/tassen">Tassen</a></li>
+        <li><a href="/savr">SAVR</a></li>
+        <li><a href="/#merken">Merken</a></li>
+        <li><a href="/#over">Over Karin</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="melding">
+      <span class="eyebrow">404 · Niet gevonden</span>
+      <h1>Deze pagina is <em>zoek</em></h1>
+      <p>Het adres bestaat niet (meer), of er is een tikfout ingeslopen.
+         Op de homepage vind je de hele collectie, de merken en hoe je
+         ons bereikt.</p>
+      <a class="terug" href="/">Terug naar de homepage</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/" class="brand">Ravel<span style="color:var(--brass);">li</span></a>
+    <div>Langstraat 50, 2242 KN Wassenaar · © <span class="build-year">2026</span> Karin Ravelli</div>
+    <div class="footer-links"><a href="/privacy">Privacyverklaring</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

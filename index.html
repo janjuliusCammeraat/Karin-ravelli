@@ -3,31 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ravelli — Sieraden, tassen & accessoires · Wassenaar</title>
-<meta name="description" content="Ravelli boutique in Wassenaar: unieke sieraden, oorbellen, tassen en accessoires. Persoonlijk advies door Karin. Langstraat 50, Wassenaar.">
+<title>Karin Ravelli — Sieraden, tassen &amp; accessoires in Wassenaar</title>
+<meta name="description" content="Karin Ravelli, boutique in Wassenaar: unieke sieraden, oorbellen, tassen en accessoires. Persoonlijk advies van Karin zelf. Langstraat 50, Wassenaar.">
 <link rel="canonical" href="https://karin-ravelli.nl/">
 
 <!-- Open Graph -->
 <meta property="og:type"        content="website">
+<meta property="og:site_name"        content="Karin Ravelli">
 <meta property="og:url"         content="https://karin-ravelli.nl/">
-<meta property="og:title"       content="Ravelli — Sieraden & accessoires · Wassenaar">
-<meta property="og:description" content="Boutique in Wassenaar met een zorgvuldig samengestelde collectie sieraden, oorbellen, tassen en accessoires.">
+<meta property="og:title"       content="Karin Ravelli — Sieraden, tassen &amp; accessoires in Wassenaar">
+<meta property="og:description" content="Karin Ravelli: boutique in Wassenaar met een zorgvuldig samengestelde collectie sieraden, oorbellen, tassen en accessoires.">
 <meta property="og:image"       content="https://karin-ravelli.nl/assets/img/karin-portret.jpg">
 <meta property="og:locale"      content="nl_NL">
 
-<!-- Favicon: R in brass op espresso -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232A2420'/%3E%3Ctext x='50' y='73' font-family='Georgia,serif' font-size='66' font-weight='300' fill='%23A8854E' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<!-- Favicon -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 
-<!-- Lokale SEO: structured data zodat Google Ravelli als winkel herkent -->
+<!-- Lokale SEO: structured data zodat Google Karin Ravelli als winkel herkent -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "JewelryStore",
-  "name": "Ravelli",
+  "name": "Karin Ravelli",
+  "alternateName": "Ravelli",
   "description": "Boutique in Wassenaar met een zorgvuldig samengestelde collectie sieraden, oorbellen, tassen en accessoires.",
   "image": "https://karin-ravelli.nl/assets/img/karin-portret.jpg",
   "url": "https://karin-ravelli.nl/",
@@ -178,8 +183,9 @@
   .merken .eyebrow{color:var(--brass);}
   .merken .section-head h2{color:var(--ivory);}
   .merk-grid{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:28px 16px;
   }
+  .merk{margin:0;min-width:0;display:flex;flex-direction:column;gap:10px;}
   .merk-tile{
     background:#fff;border-radius:4px;
     padding:24px 16px;
@@ -188,13 +194,20 @@
     transition:transform .25s,box-shadow .25s;
     overflow:hidden;
   }
-  .merk-tile:hover{
+  .merk:hover .merk-tile{
     transform:translateY(-4px);
     box-shadow:0 16px 32px -8px rgba(0,0,0,.45);
   }
   .merk-tile img{
     max-width:100%;max-height:100%;
     object-fit:contain;
+  }
+  /* Merknaam onder het logo: klein en ingetogen */
+  .merk figcaption{
+    font-family:var(--body);font-weight:300;font-size:.78rem;
+    letter-spacing:.06em;line-height:1.35;text-align:center;
+    color:rgba(250,246,239,.6);
+    overflow-wrap:normal;hyphens:none;text-wrap:balance;
   }
 
   /* ── CONTACT ─────────────────────────────── */
@@ -254,9 +267,28 @@
   }
   .btn-send:hover{background:var(--brass);transform:translateY(-2px);}
   .form-note{margin-top:14px;font-size:.8rem;color:var(--muted);}
+  .form-note a{border-bottom:1px solid var(--line);}
+  .form-privacy{margin-top:6px;font-size:.74rem;}
   .hp{position:absolute;left:-9999px;}  /* honeypot tegen spambots */
 
   .map-col{display:flex;flex-direction:column;}
+  /* Kaart-placeholder: Google Maps laadt pas na een klik (geen cookies vooraf) */
+  .map-consent{
+    flex:1;min-height:340px;padding:32px 28px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    text-align:center;background:var(--ivory);border:1px solid var(--line);border-radius:3px;
+  }
+  .map-consent svg{color:var(--brass);}
+  .map-consent p{max-width:34ch;font-size:.88rem;color:var(--muted);line-height:1.6;}
+  .map-btn{
+    padding:11px 28px;border:1px solid var(--espresso);border-radius:40px;background:none;
+    font-family:var(--body);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--espresso);cursor:pointer;transition:background .25s,color .25s;
+  }
+  .map-btn:hover{background:var(--espresso);color:var(--ivory);}
+  .map-btn[hidden]{display:none;}
+  .map-consent a{font-size:.85rem;color:var(--muted);border-bottom:1px solid var(--line);}
+  .map-consent a:hover{color:var(--brass-dark);}
   .map-embed{
     flex:1;width:100%;min-height:340px;
     border:1px solid var(--line);border-radius:3px;
@@ -300,8 +332,12 @@
   }
   @media(max-width:520px){
     .cat-grid{grid-template-columns:1fr;}
-    .merk-grid{grid-template-columns:repeat(2,1fr);}
+    .merk-grid{grid-template-columns:repeat(2,1fr);gap:22px 12px;}
+    .merk figcaption{font-size:.74rem;letter-spacing:.04em;}
   }
+  footer .footer-links{margin-top:6px;}
+  footer .footer-links a{color:#C9BEAF;border-bottom:1px solid rgba(201,190,175,.35);transition:color .25s,border-color .25s;}
+  footer .footer-links a:hover{color:var(--brass);border-color:var(--brass);}
 </style>
 </head>
 <body>
@@ -329,11 +365,11 @@
     <div class="hero-text reveal">
       <span class="eyebrow">Boutique · Wassenaar</span>
       <h1>Accessoires<br>met <em>karakter</em></h1>
-      <p>Een zorgvuldig samengestelde collectie kettingen, oorbellen en tassen — uitgekozen met liefde voor detail.</p>
+      <p>Een zorgvuldig samengestelde collectie kettingen, oorbellen en tassen — persoonlijk uitgekozen door Karin Ravelli, met liefde voor detail.</p>
       <a href="#contact" class="hero-cta">Bezoek de winkel</a>
     </div>
     <div class="hero-img reveal">
-      <img src="assets/img/hero.jpg" alt="Sfeerbeeld Ravelli boutique" width="800" height="540">
+      <img src="assets/img/hero.jpg" alt="Sfeerbeeld van boutique Karin Ravelli in Wassenaar" width="800" height="540">
     </div>
   </div>
 </section>
@@ -386,81 +422,106 @@
       <h2>Onze merken</h2>
     </div>
     <div class="merk-grid reveal"><!--BUILD:MERKEN-->
-  <div class="merk-tile">
-    <img src="merken/BACS.png" alt="BACS" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/BIBA.png" alt="BIBA" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/Loffs.png" alt="Loffs" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/NUNUBCN.png" alt="NUNUBCN" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/barong-barong.png" alt="Barong Barong" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/camps--camps.png" alt="Camps & Camps" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/cara-carmen.jpg" alt="Cara Carmen" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/coco.jpeg" alt="Coco" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/franck.png" alt="Franck" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/fushi.jpeg" alt="Fushi" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/gas.png" alt="Gas" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/janette-marie.jpg" alt="Janette Marie" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/kalli.png" alt="Kalli" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/karma.png" alt="Karma" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/la-griffe.png" alt="La Griffe" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/leju-tropical-elegance.webp" alt="Leju Tropical Elegance" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/lott-gioielli.png" alt="Lott Gioielli" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/mele-beach.jpg" alt="Mele Beach" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/olivia-dar.png" alt="Olivia Dar" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/piti-cuiti.jpg" alt="Piti Cuiti" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/rose-camellia.png" alt="Rose Camellia" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/santibe.png" alt="Santibe" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/satellite.jpg" alt="Satellite" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/sorena.webp" alt="Sorena" loading="lazy">
-  </div>
-  <div class="merk-tile">
-    <img src="merken/sunny-cords.jpg" alt="Sunny Cords" loading="lazy">
-  </div>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/BACS.png" alt="" loading="lazy"></div>
+    <figcaption>BACS</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/BIBA.png" alt="" loading="lazy"></div>
+    <figcaption>BIBA</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/Loffs.png" alt="" loading="lazy"></div>
+    <figcaption>Loffs</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/NUNUBCN.png" alt="" loading="lazy"></div>
+    <figcaption>NUNUBCN</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/barong-barong.png" alt="" loading="lazy"></div>
+    <figcaption>Barong Barong</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/camps--camps.png" alt="" loading="lazy"></div>
+    <figcaption>Camps &amp; Camps</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/cara-carmen.jpg" alt="" loading="lazy"></div>
+    <figcaption>Cara Carmen</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/coco.jpeg" alt="" loading="lazy"></div>
+    <figcaption>Coco</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/franck.png" alt="" loading="lazy"></div>
+    <figcaption>Franck</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/fushi.jpeg" alt="" loading="lazy"></div>
+    <figcaption>Fushi</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/gas.png" alt="" loading="lazy"></div>
+    <figcaption>Gas</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/janette-marie.jpg" alt="" loading="lazy"></div>
+    <figcaption>Janette Marie</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/kalli.png" alt="" loading="lazy"></div>
+    <figcaption>Kalli</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/karma.png" alt="" loading="lazy"></div>
+    <figcaption>Karma</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/la-griffe.png" alt="" loading="lazy"></div>
+    <figcaption>La Griffe</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/leju-tropical-elegance.webp" alt="" loading="lazy"></div>
+    <figcaption>Leju Tropical Elegance</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/lott-gioielli.png" alt="" loading="lazy"></div>
+    <figcaption>Lott Gioielli</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/mele-beach.jpg" alt="" loading="lazy"></div>
+    <figcaption>Mele Beach</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/olivia-dar.png" alt="" loading="lazy"></div>
+    <figcaption>Olivia Dar</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/piti-cuiti.jpg" alt="" loading="lazy"></div>
+    <figcaption>Piti Cuiti</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/rose-camellia.png" alt="" loading="lazy"></div>
+    <figcaption>Rose Camellia</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/santibe.png" alt="" loading="lazy"></div>
+    <figcaption>Santibe</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/satellite.jpg" alt="" loading="lazy"></div>
+    <figcaption>Satellite</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/sorena.webp" alt="" loading="lazy"></div>
+    <figcaption>Sorena</figcaption>
+  </figure>
+  <figure class="merk">
+    <div class="merk-tile"><img src="merken/sunny-cords.jpg" alt="" loading="lazy"></div>
+    <figcaption>Sunny Cords</figcaption>
+  </figure>
 <!--/BUILD:MERKEN--></div>
   </div>
 </section>
@@ -537,14 +598,21 @@
           </div>
           <button class="btn-send" type="submit">Versturen</button>
           <p class="form-note">Je bericht komt rechtstreeks bij Karin binnen. Liever bellen of appen? Zie hiernaast.</p>
+          <p class="form-note form-privacy">Wat er met je gegevens gebeurt, lees je in de <a href="privacy.html">privacyverklaring</a>.</p>
         </form>
       </div>
 
       <div class="map-col">
         <h3>Waar je ons vindt</h3>
-        <iframe class="map-embed" title="Kaart met de locatie van Ravelli, Langstraat 50 in Wassenaar"
-                src="https://www.google.com/maps?q=Langstraat+50,+2242+KN+Wassenaar&amp;output=embed"
-                loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="map-consent" id="kaart">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>
+          </svg>
+          <p>Langstraat 50, Wassenaar. De kaart komt van Google Maps; Google plaatst daarbij cookies, daarom laden we hem pas als je erom vraagt.</p>
+          <button type="button" class="map-btn" hidden
+                  data-src="https://www.google.com/maps?q=Langstraat+50,+2242+KN+Wassenaar&amp;output=embed">Kaart tonen</button>
+          <a href="https://maps.google.com/?q=Langstraat+50+2242+KN+Wassenaar" target="_blank" rel="noopener">Open in Google Maps →</a>
+        </div>
       </div>
     </div>
   </div>
@@ -553,7 +621,8 @@
 <footer>
   <div class="wrap">
     <a href="#top" class="brand">Ravel<span style="color:var(--brass);">li</span></a>
-    <div>Langstraat 50, 2242 KN Wassenaar · © <span class="build-year">2026</span> Ravelli</div>
+    <div>Langstraat 50, 2242 KN Wassenaar · © <span class="build-year">2026</span> Karin Ravelli</div>
+    <div class="footer-links"><a href="privacy.html">Privacyverklaring</a></div>
   </div>
 </footer>
 
@@ -565,6 +634,22 @@
     });
   }, { threshold: .15 });
   document.querySelectorAll('.reveal').forEach(function(el) { io.observe(el); });
+
+  // Kaart pas laden na een klik: zonder klik geen verbinding met Google (en geen cookies)
+  (function() {
+    var box = document.getElementById('kaart');
+    var btn = box && box.querySelector('.map-btn');
+    if (!btn) return;
+    btn.hidden = false;
+    btn.addEventListener('click', function() {
+      var f = document.createElement('iframe');
+      f.className = 'map-embed';
+      f.title = 'Kaart met de locatie van Karin Ravelli, Langstraat 50 in Wassenaar';
+      f.src = btn.getAttribute('data-src');
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      box.replaceWith(f);
+    });
+  })();
 </script>
 
 </body>
